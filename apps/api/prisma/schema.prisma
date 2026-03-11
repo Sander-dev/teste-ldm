@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Game {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String?  @map("image_url")
+  minPlayers  Int      @map("min_players")
+  maxPlayers  Int      @map("max_players")
+  playtime    Int?
+  age         Int?
+  year        Int?
+  publisher   String?
+  rating      Float?   @default(0)
+  isFavorite  Boolean  @default(false) @map("is_favorite")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  mechanics GameMechanic[]
+  themes    GameTheme[]
+
+  @@map("games")
+}
+
+model Mechanic {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  games GameMechanic[]
+
+  @@map("mechanics")
+}
+
+model Theme {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  games GameTheme[]
+
+  @@map("themes")
+}
+
+model GameMechanic {
+  gameId     String   @map("game_id")
+  mechanicId String   @map("mechanic_id")
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  mechanic   Mechanic @relation(fields: [mechanicId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, mechanicId])
+  @@map("game_mechanics")
+}
+
+model GameTheme {
+  gameId  String @map("game_id")
+  themeId String @map("theme_id")
+  game    Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  theme   Theme  @relation(fields: [themeId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, themeId])
+  @@map("game_themes")
+}
