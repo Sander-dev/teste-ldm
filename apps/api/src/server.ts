@@ -3,6 +3,9 @@ import cors from '@fastify/cors'
 import swagger from '@fastify/swagger'
 import swaggerUi from '@fastify/swagger-ui'
 import { errorHandler } from './middlewares/error-handler'
+import { gameRoutes } from './modules/games/routes'
+import { mechanicRoutes } from './modules/mechanics/routes'
+import { themeRoutes } from './modules/themes/routes'
 
 const app = Fastify({ logger: true })
 
@@ -30,6 +33,10 @@ async function bootstrap() {
   app.get('/health', async () => {
     return { status: 'ok' }
   })
+
+  await app.register(gameRoutes)
+  await app.register(mechanicRoutes)
+  await app.register(themeRoutes)
 
   const port = Number(process.env.PORT) || 3333
 
