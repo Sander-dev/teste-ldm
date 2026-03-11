@@ -6,6 +6,7 @@ import { errorHandler } from './middlewares/error-handler'
 import { gameRoutes } from './modules/games/routes'
 import { mechanicRoutes } from './modules/mechanics/routes'
 import { themeRoutes } from './modules/themes/routes'
+import { statsRoutes } from './modules/stats/routes'
 
 const app = Fastify({ logger: true })
 
@@ -37,6 +38,7 @@ async function bootstrap() {
   await app.register(gameRoutes)
   await app.register(mechanicRoutes)
   await app.register(themeRoutes)
+  await app.register(statsRoutes)
 
   const port = Number(process.env.PORT) || 3333
 
