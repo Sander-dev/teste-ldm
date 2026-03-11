@@ -55,24 +55,20 @@ cd boardgames
 # 2. Instalar dependências
 pnpm install
 
-# 3. Subir o PostgreSQL
-docker compose up -d
-
-# 4. Configurar variáveis de ambiente
+# 3. Configurar variáveis de ambiente
 cp .env.example apps/api/.env
 cp .env.example apps/web/.env.local
 
-# 5. Rodar migrations e seed
-cd apps/api
-npx prisma migrate dev --name init
-npx prisma db seed
-cd ../..
+# 4. Subir banco + migrations + seed (tudo em 1 comando)
+pnpm setup
 
-# 6. Iniciar em desenvolvimento
+# 5. Iniciar em desenvolvimento
 pnpm dev
 ```
 
 A API estará em **http://localhost:3333** e o front-end em **http://localhost:3000**.
+
+> **Próximas vezes:** basta `pnpm db:up && pnpm dev` (o banco já tem os dados).
 
 ## Variáveis de Ambiente
 
@@ -175,7 +171,12 @@ Os schemas Zod ficam em `packages/shared` e são importados por ambos front-end 
 
 | Comando | Descrição |
 |---|---|
+| `pnpm setup` | Sobe o banco, roda migrations e seed (primeira vez) |
 | `pnpm dev` | Inicia API + front-end em desenvolvimento |
 | `pnpm build` | Build de produção de todos os pacotes |
 | `pnpm lint` | Type-check de todos os pacotes |
 | `pnpm format` | Formata código com Prettier |
+| `pnpm db:up` | Sobe apenas o PostgreSQL via Docker |
+| `pnpm db:migrate` | Roda as Prisma migrations |
+| `pnpm db:seed` | Popula o banco com dados de exemplo |
+| `pnpm db:studio` | Abre o Prisma Studio (visualizar banco) |
